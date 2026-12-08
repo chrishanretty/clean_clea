@@ -57,3 +57,20 @@ dta$pv1[
     dta$cst == 48 &
     dta$can == "OLOWOFEYEKU AYOTUNDE"
 ] <- 21463
+
+
+# The data contain 358 of 360 constituencies. Comparing with the 2019 data, the
+# missing constituencies are:
+#
+# - Awka North/Awka South (Anambra): Anayo Nnebe, APGA
+# - Eleme/Tai/Oyigbo (Rivers): Jacobson Nbina, PDP
+#
+# This accounts exactly for the gap between CLEA's party totals (PDP 139, APGA
+# 4) and the official totals (APC 212, PDP 140, APGA 5, Accord 1, LP 1, SDP 1).
+#
+# https://en.wikipedia.org/wiki/List_of_members_of_the_House_of_Representatives_of_Nigeria,_2015%E2%80%932019
+# https://en.wikipedia.org/wiki/2015_Nigerian_general_election
+#
+# I have not found vote counts. Adding the constituencies with missing votes
+# would drop the whole election from the simple-systems subset (004 drops
+# elections with any missing votes), so they are not added here.

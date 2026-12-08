@@ -50,3 +50,32 @@ dta$seat[
     dta$cst == 31 &
     dta$pty == 95
 ] <- 2
+
+
+# Caldas had 5 seats, not 2 (as in 2006). The Partido Social de Unidad Nacional
+# and Partido Conservador Colombiano won 2 each and the Partido Liberal
+# Colombiano won 1 (Penagos, Quintero; Mesa, Londoño; Franco). D'Hondt on the
+# recorded votes gives the same result.
+#
+# https://es.wikipedia.org/wiki/Elecciones_legislativas_de_Colombia_de_2010
+
+dta$mag[
+  dta$id == 1172 &
+    dta$cst == 7
+] <- 5
+
+dta$seat[
+  dta$id == 1172 &
+    dta$cst == 7 &
+    dta$pty %in% c(102, 95)
+] <- 2
+
+dta$seat[
+  dta$id == 1172 &
+    dta$cst == 7 &
+    dta$pty == 99
+] <- 1
+
+# This gives the full 161 territorial seats. The special constituencies
+# (afro-descendant 2, indigenous 1, abroad 1) are not in the CLEA data for this
+# election and are not added here.

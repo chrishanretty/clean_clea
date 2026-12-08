@@ -72,3 +72,19 @@ dta <- dta |>
     dplyr::select(-seat.patch)
 
 rm(patch)
+
+
+### Seats still missing after the patch -----------------------------------
+###
+### After the patch above, Hordaland (cst 16) has 6 of 8 seats. The two missing
+### seats were won by Kristelig Folkeparti (Nils Lavik and Hans Svarstad), whose
+### votes are in the "others" row; CLEA has no KrF row in 1936.
+### https://no.wikipedia.org/wiki/Liste_over_stortingsrepresentanter_1937%E2%80%931945
+### https://no.wikipedia.org/wiki/Stortingsvalget_1936 ("fikk inn to
+### representanter fra Hordaland")
+
+dta$seat[
+  dta$id == 536 &
+    dta$cst == 16 &
+    dta$pty == 4000
+] <- 2

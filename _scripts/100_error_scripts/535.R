@@ -73,3 +73,47 @@ dta <- dta |>
     dplyr::select(-seat.patch)
 
 rm(patch)
+
+
+### Seats still missing after the patch -----------------------------------
+###
+### After the patch above, CLEA sums to 146 of 150 seats. The four missing
+### seats belong to small parties that either have no row of their own in CLEA
+### or are mislabelled. Representatives from
+### https://no.wikipedia.org/wiki/Liste_over_stortingsrepresentanter_1934%E2%80%931936
+###
+### 1. Kjøpstedene i Sør- og Nord-Trøndelag (cst 10): Rudolf Falck Ræder,
+###    Frisinnede Folkeparti. In 1933 CLEA codes a party "radikale folkeparti"
+###    (pty 18) in nine mainly urban constituencies (incl. cst 10) but not in
+###    Oppland, even though Radikale Folkeparti's only 1933 seat (Alf Mjøen) was
+###    won in Oppland, and in 1930 pty 18 stood only in Oppland and Telemark.
+###    The 1933 pty 18 lists are therefore Frisinnede Folkeparti, which CLEA
+###    codes as pty 9 in 1936. Recode, and give the cst 10 list its seat.
+
+dta$pty_n[dta$id == 535 & dta$pty == 18] <- "frisinnede folkeparti"
+dta$pty[dta$id == 535 & dta$pty == 18] <- 9
+
+dta$seat[
+  dta$id == 535 &
+    dta$cst == 10 &
+    dta$pty == 9
+] <- 1
+
+### 2. Bergen (cst 3): Bertram Dybwad Brochmann, Samfundspartiet.
+###    Samfundspartiet's votes are in the "others" row. D'Hondt with that row
+###    treated as a single list reproduces the 2-1-1-1 result exactly.
+### 3. Hordaland (cst 16): Nils Lavik, Kristelig Folkeparti (in "others").
+### 4. Oppland (cst 22): Alf Mjøen, Radikale Folkeparti (in "others").
+###
+### These rows still aggregate any other minor lists, so I give the seat to the
+### "others" row rather than relabelling it.
+
+dta$seat[
+  dta$id == 535 &
+    dta$cst %in% c(3, 16, 22) &
+    dta$pty == 4000
+] <- 1
+
+### Note: the nor_1933.csv row for the market towns of Akershus and Østfold puts
+### a KrF seat there (giving 5 seats for a magnitude of 4). That seat is Lavik's
+### Hordaland seat; KrF is not patched, so this does not affect the data.
